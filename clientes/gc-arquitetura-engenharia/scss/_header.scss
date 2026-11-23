@@ -1,0 +1,169 @@
+@use 'variables' as v;
+
+// Header "ilha": barra flutuante em vidro, destacada das bordas da tela.
+// O container-fluid px-5 mantém o alinhamento com o resto da página;
+// quem recebe o visual é .site-header__bar.
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1050;
+  padding: 1rem 0 0;
+  pointer-events: none; // só a barra captura cliques
+
+  > .container-fluid {
+    display: block; // anula o flex herdado do navbar do Bootstrap
+  }
+}
+
+.site-header__bar {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.55rem 0.7rem 0.55rem 1.4rem;
+  border-radius: 1.6rem;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px -18px rgba(29, 47, 54, 0.35);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  transition: background-color v.$transition-base, box-shadow v.$transition-base,
+    border-color v.$transition-base, padding v.$transition-base;
+
+  @media (min-width: v.$bp-lg) {
+    flex-wrap: nowrap;
+    border-radius: v.$radius-pill;
+  }
+
+  // Aplicado via JS quando window.scrollY > 24 (ver js/main.js)
+  .is-scrolled & {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: v.$color-border;
+    box-shadow: 0 18px 40px -22px rgba(29, 47, 54, 0.5);
+  }
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+
+  img {
+    display: block;
+    height: 42px;
+    width: auto;
+  }
+}
+
+.site-header__nav-collapse {
+  flex-basis: 100%;
+
+  @media (min-width: v.$bp-lg) {
+    flex: 1 1 auto;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.site-header__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0 0.5rem;
+
+  @media (min-width: v.$bp-lg) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 0.25rem;
+    padding: 0;
+  }
+
+  a {
+    position: relative;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: v.$color-text-muted;
+    padding: 0.55rem 1rem;
+    border-radius: v.$radius-pill;
+    transition: color v.$transition-base, background-color v.$transition-base;
+
+    &:hover {
+      color: v.$color-fg;
+      background: rgba(29, 47, 54, 0.06);
+    }
+
+    // Seção atual (scrollspy em js/main.js)
+    &.is-active {
+      color: v.$color-fg;
+      background: rgba(58, 184, 168, 0.16);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0.5rem;
+        top: 50%;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: v.$color-teal;
+        transform: translateY(-50%);
+        opacity: 0;
+      }
+    }
+  }
+}
+
+.site-header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex: none;
+  margin: 0.25rem 0 0.4rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: v.$radius-pill;
+  background: v.$color-fg;
+  color: v.$color-bg-body;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color v.$transition-base, transform v.$transition-base;
+
+  i {
+    color: v.$color-teal;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background: v.$color-teal-dark;
+    color: #fff;
+    transform: translateY(-1px);
+
+    i {
+      color: #fff;
+    }
+  }
+
+  @media (min-width: v.$bp-lg) {
+    margin: 0;
+  }
+}
+
+.site-header .navbar-toggler {
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-pill;
+  padding: 0.4rem 0.7rem;
+  margin-right: 0.2rem;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(58, 184, 168, 0.3);
+  }
+}

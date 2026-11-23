@@ -1,0 +1,181 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.projects {
+  padding-block: 6rem;
+  overflow: clip; // "clip" não cria área rolável (evita o carrossel deslocar a seção)
+
+  @media (min-width: v.$bp-lg) {
+    padding-block: 8rem;
+  }
+}
+
+.portfolio__head {
+  align-items: flex-end;
+}
+
+.portfolio__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.portfolio__counter {
+  margin-right: 0.75rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: v.$color-text-muted;
+
+  strong {
+    @include m.serif-light;
+    font-size: 1.5rem;
+    letter-spacing: 0;
+    color: v.$color-fg;
+  }
+}
+
+.portfolio__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid v.$color-fg;
+  background: transparent;
+  color: v.$color-fg;
+  font-size: 1.05rem;
+  transition: background-color v.$transition-base, color v.$transition-base,
+    border-color v.$transition-base, opacity v.$transition-base;
+
+  &:hover {
+    background: v.$color-fg;
+    color: v.$color-bg-body;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-teal;
+    outline-offset: 3px;
+  }
+
+  &.swiper-button-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+
+// Carrossel sangrando até a borda direita da tela (cancela o px-5 do container).
+.portfolio-swiper {
+  // Sem data-reveal aqui: opacidade/transform animados num ancestral do
+  // Swiper causavam slides invisíveis em alguns navegadores.
+  margin-right: -3rem;
+  padding-bottom: 2.5rem;
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+
+  img,
+  a {
+    -webkit-user-drag: none;
+  }
+}
+
+.portfolio-card {
+  display: block;
+
+  &__figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: v.$radius-lg;
+    background: v.$color-secondary;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease-out;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(29, 47, 54, 0.35), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+  }
+
+  &__info {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.1rem 0.25rem 0;
+
+    h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: v.$color-fg;
+    }
+
+    p {
+      margin: 0.2rem 0 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: v.$color-text-muted;
+    }
+  }
+
+  &__index {
+    @include m.serif-light;
+    font-size: 1.1rem;
+    color: v.$color-teal-dark;
+    padding-top: 0.05rem;
+  }
+
+  &__arrow {
+    margin-left: auto;
+    margin-top: 0.15rem;
+    color: v.$color-fg;
+    transition: transform v.$transition-base, color v.$transition-base;
+  }
+
+  &:hover {
+    .portfolio-card__figure img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-card__figure::after {
+      opacity: 1;
+    }
+
+    .portfolio-card__arrow {
+      transform: translate(3px, -3px);
+      color: v.$color-teal-dark;
+    }
+  }
+}
+
+// Barra de progresso/arraste do Swiper — fina, em turquesa.
+.portfolio__scrollbar.swiper-scrollbar {
+  left: 0;
+  right: 3rem;
+  bottom: 0;
+  width: auto;
+  height: 3px;
+  border-radius: 3px;
+  background: v.$color-border;
+
+  .swiper-scrollbar-drag {
+    background: v.$color-teal;
+    border-radius: 3px;
+    cursor: grab;
+  }
+}
+
+.portfolio__more {
+  margin: 1rem 0 0;
+}
