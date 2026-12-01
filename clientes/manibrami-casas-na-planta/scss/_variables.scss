@@ -1,0 +1,55 @@
+// Paleta extraída do logotipo da Manibrami: monocromática — preto (#111214),
+// cinza do "MANI" (#8d9096) e branco. Neutros levemente quentes no fundo,
+// para o site claro; o cinza-aço faz o papel de acento (linhas e detalhes).
+$color-bg: #f6f6f5; // fundo
+$color-fg: #111214; // texto — preto do logo
+$color-card: #fbfbfa;
+$color-secondary: #ecebe9;
+$color-muted: #ecebe9;
+$color-muted-fg: #55595f; // texto secundário (6.6:1 sobre o fundo)
+$color-accent: #8d9096;
+$color-steel: #8d9096; // cinza do logo — linhas e detalhes decorativos
+$color-steel-dark: #55595f; // cinza escuro — texto/ícone sobre fundo claro
+$color-steel-fg: #ffffff;
+$color-border: #dcdbd8;
+$color-ring: #8d9096;
+
+$color-white: #ffffff;
+$color-black: $color-fg;
+
+// Tokens padrão consumidos por _theme-bootstrap.scss
+$color-primary: $color-fg;
+$color-bg-body: $color-bg;
+$color-text: $color-fg;
+$color-text-muted: $color-muted-fg;
+
+// Tipografia — Fraunces (serif, display, peso leve) + Inter (sans, texto)
+// conforme app/layout.tsx (next/font/google: Fraunces + Inter).
+$font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+$font-base: 'Inter', system-ui, -apple-system, sans-serif;
+$font-heading: $font-base; // headings padrão do Bootstrap usam a sans (h3, nav, etc.)
+
+// Espaçamentos
+$spacing-unit: 8px;
+
+// Bordas — raio base 0.625rem (--radius do v0), com as mesmas frações
+// usadas em @theme inline (radius-sm/md/lg/xl).
+$radius-base: 0.625rem;
+$radius-sm: $radius-base * 0.6; // 0.375rem — imagens (rounded-sm)
+$radius-md: $radius-base * 0.8;
+$radius-lg: $radius-base;
+$radius-xl: $radius-base * 1.4;
+$radius-pill: 999px; // botões rounded-full
+
+$shadow-soft: 0 20px 45px -25px rgba(0, 0, 0, 0.25);
+$shadow-lift: 0 30px 60px -25px rgba(0, 0, 0, 0.35);
+
+// Breakpoints (usados pelo Bootstrap container-max-widths)
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Transições
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
